@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alma de Barrio - Registro</title>
+  <style>
+    :root {
+      --madera-oscura: #1c120c;
+      --madera-media: #2e1d13;
+      --madera-calida: #4a2f1d;
+      --ambar: #d99126;
+      --ambar-claro: #f2b441;
+      --crema: #fbf5e9;
+      --lupulo-sutil: #5d6e4e;
+      --texto-oscuro: #241710;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        /* Sutil halo ámbar superior simulando cerveza rubia */
+        radial-gradient(circle at 50% 15%, rgba(217, 145, 38, 0.25) 0%, transparent 55%),
+        /* Sutil textura de vetas de madera */
+        repeating-linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.08) 0px,
+          rgba(0, 0, 0, 0.08) 2px,
+          transparent 2px,
+          transparent 18px
+        ),
+        /* Fondo degradado madera */
+        linear-gradient(170deg, var(--madera-calida) 0%, var(--madera-media) 45%, var(--madera-oscura) 100%);
+      color: var(--crema);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 16px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 410px;
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    /* Barra superior */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .btn-back {
+      background: none;
+      border: none;
+      color: var(--crema);
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.9;
+      transition: opacity 0.2s;
+    }
+
+    .btn-back:hover {
+      opacity: 1;
+      color: var(--ambar-claro);
+    }
+
+    .lang-select {
+      background: rgba(251, 245, 233, 0.12);
+      border: 1px solid rgba(251, 245, 233, 0.35);
+      color: var(--crema);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .lang-select option {
+      background: var(--madera-oscura);
+      color: var(--crema);
+    }
+
+    /* Identidad de marca */
+    .brand {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .hop-badge {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--ambar-claro), var(--ambar));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 0 4px rgba(93, 110, 78, 0.35);
+    }
+
+    .brand h1 {
+      font-size: 32px;
+      letter-spacing: 1px;
+      color: var(--crema);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .brand p {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--ambar-claro);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* Formulario */
+    .form-box {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .input-group {
+      background: rgba(251, 245, 233, 0.96);
+      border-radius: 999px;
+      padding: 6px 8px 6px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+      min-height: 54px;
+    }
+
+    .input-icon {
+      color: var(--madera-calida);
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .prefix {
+      color: var(--texto-oscuro);
+      font-weight: 700;
+      font-size: 15px;
+      border-right: 1px solid rgba(36, 23, 16, 0.2);
+      padding-right: 10px;
+    }
+
+    .input-group input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 15px;
+      color: var(--texto-oscuro);
+      outline: none;
+      width: 100%;
+    }
+
+    .input-group input::placeholder {
+      color: #7c6758;
+    }
+
+    /* Botón enviar código */
+    .btn-send {
+      background: linear-gradient(135deg, var(--lupulo-sutil), #425036);
+      color: var(--crema);
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+
+    .btn-send:hover {
+      opacity: 0.92;
+      transform: scale(1.02);
+    }
+
+    .btn-send:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Botón ojo contraseña */
+    .btn-eye {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--madera-calida);
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Botón principal de registro */
+    .btn-register {
+      margin-top: 10px;
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--ambar) 0%, var(--ambar-claro) 50%, var(--ambar) 100%);
+      color: var(--texto-oscuro);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(217, 145, 38, 0.35);
+      transition: transform 0.15s, filter 0.2s;
+    }
+
+    .btn-register:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    /* Enlaces inferiores */
+    .form-links {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 14px;
+      padding: 0 8px;
+    }
+
+    .form-links a {
+      color: var(--crema);
+      text-decoration: none;
+      font-size: 14px;
+      opacity: 0.88;
+      transition: color 0.2s;
+    }
+
+    .form-links a:hover {
+      color: var(--ambar-claro);
+      opacity: 1;
+    }
+
+    /* Pie de página */
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 13px;
+      color: rgba(251, 245, 233, 0.7);
+    }
+
+    /* Mensaje visual de prueba */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--madera-oscura);
+      color: var(--ambar-claro);
+      border: 1px solid var(--ambar);
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      display: none;
+      z-index: 100;
+      text-align: center;
+      max-width: 90%;
+    }
+  </style>
+</head>
+<body>
+  <main class="app-container">
+    <!-- Barra superior -->
+    <header class="top-bar">
+      <button class="btn-back" type="button" onclick="mostrarAviso('Volver a la pantalla anterior')">
+        &#10094; Volver
+      </button>
+      <select class="lang-select" id="idioma" aria-label="Seleccionar idioma">
+        <option value="es">🌐 Español</option>
+        <option value="en">🌐 English</option>
+        <option value="pt">🌐 Português</option>
+      </select>
+    </header>
+
+    <!-- Logo y marca -->
+    <section class="brand">
+      <div class="hop-badge" aria-hidden="true">
+        <!-- Ícono minimalista de lúpulo / vaso artesanal -->
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#241710" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 11h1a3 3 0 0 1 0 6h-1"/>
+          <path d="M9 12v6"/>
+          <path d="M13 12v6"/>
+          <path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z"/>
+          <path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/>
+        </svg>
+      </div>
+      <h1>Alma de Barrio</h1>
+      <p>Cerveza Artesanal</p>
+    </section>
+
+    <!-- Formulario de registro -->
+    <form class="form-box" id="registerForm">
+      <!-- Teléfono -->
+      <div class="input-group">
+        <span class="input-icon">📱</span>
+        <span class="prefix">+54</span>
+        <input type="tel" id="telefono" placeholder="Introduzca su número" required />
+      </div>
+
+      <!-- Código de verificación -->
+      <div class="input-group">
+        <span class="input-icon">🛡️</span>
+        <input type="text" id="codigoVerif" placeholder="Código de WhatsApp" required />
+        <button type="button" class="btn-send" id="btnEnviarCodigo">Enviar</button>
+      </div>
+
+      <!-- Contraseña -->
+      <div class="input-group">
+        <span class="input-icon">🔒</span>
+        <input type="password" id="password" placeholder="Introduzca su contraseña" required />
+        <button type="button" class="btn-eye" id="btnTogglePass" aria-label="Mostrar u ocultar contraseña">
+          👁️
+        </button>
+      </div>
+
+      <!-- Código de invitación / referido -->
+      <div class="input-group">
+        <span class="input-icon">🎟️</span>
+        <input type="text" id="referido" value="985445" placeholder="Código de invitación" />
+      </div>
+
+      <!-- Botón principal -->
+      <button type="submit" class="btn-register">Registrarse</button>
+
+      <!-- Enlaces secundarios -->
+      <div class="form-links">
+        <a href="#" onclick="mostrarAviso('Próximamente: recuperar contraseña'); return false;">Olvidé la contraseña</a>
+        <a href="#" onclick="mostrarAviso('Próximamente: pantalla de acceso / login'); return false;">Acceso</a>
+      </div>
+    </form>
+
+    <footer>
+      &copy; 2026 Alma de Barrio
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Mostrar/ocultar contraseña
+    const passInput = document.getElementById('password');
+    const btnTogglePass = document.getElementById('btnTogglePass');
+
+    btnTogglePass.addEventListener('click', () => {
+      const esPassword = passInput.type === 'password';
+      passInput.type = esPassword ? 'text' : 'password';
+      btnTogglePass.textContent = esPassword ? '🙈' : '👁️';
+    });
+
+    // Simulación del botón "Enviar código" con cuenta regresiva
+    const btnEnviarCodigo = document.getElementById('btnEnviarCodigo');
+    btnEnviarCodigo.addEventListener('click', () => {
+      const telefono = document.getElementById('telefono').value.trim();
+      if (!telefono) {
+        mostrarAviso('Primero ingresá tu número de teléfono.');
+        return;
+      }
+
+      // AQUÍ luego conectaremos el envío real del código
+      mostrarAviso(`Código enviado al +54 ${telefono} (modo prueba)`);
+
+      let segundos = 60;
+      btnEnviarCodigo.disabled = true;
+      btnEnviarCodigo.textContent = `${segundos}s`;
+
+      const timer = setInterval(() => {
+        segundos--;
+        btnEnviarCodigo.textContent = `${segundos}s`;
+        if (segundos <= 0) {
+          clearInterval(timer);
+          btnEnviarCodigo.disabled = false;
+          btnEnviarCodigo.textContent = 'Enviar';
+        }
+      }, 1000);
+    });
+
+    // Envío del formulario de registro
+    document.getElementById('registerForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const datos = {
+        telefono: '+54' + document.getElementById('telefono').value.trim(),
+        codigoVerif: document.getElementById('codigoVerif').value.trim(),
+        referido: document.getElementById('referido').value.trim(),
+        rol: 'usuario'
+      };
+
+      // AQUÍ luego conectaremos Firebase Auth + Firestore
+      console.log('Listo para guardar en Firebase:', datos);
+      mostrarAviso(`¡Cuenta lista para ${datos.telefono}! (modo prueba)`);
+    });
+
+    // Notificación flotante simple
+    function mostrarAviso(texto) {
+      const toast = document.getElementById('toast');
+      toast.textContent = texto;
+      toast.style.display = 'block';
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.style.display = 'none';
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
